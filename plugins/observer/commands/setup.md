@@ -56,7 +56,8 @@ From step 1's `commit_hook` and `observer_token`:
   success.
 - **Not installed** → say it is optional and what it adds: reporting
   commits made outside an agent session. Give the command
-  (`plugins/observer/bin/observer-report install`) and mention it needs
+  (`"${CLAUDE_PLUGIN_ROOT}"/bin/observer-report install`, run from the repo
+  root) and mention it needs
   `OBSERVER_TOKEN` because a shell script cannot do the browser sign-in the
   rest of the plugin uses.
 

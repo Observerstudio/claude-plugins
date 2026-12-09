@@ -48,15 +48,16 @@ someone their hours are logged.
 
 ## Never guess a task
 
-Resolve the task from what the user said, or from a GitHub issue number in
-the branch name via `list_github_links`. If neither resolves, **ask**.
+Resolve the task from what the user said; otherwise from a task key in the
+branch name (`feat/OBS-123-nav-filter` → `OBS-123`, which `report_work`
+accepts directly); otherwise from a GitHub issue number in the branch name
+via `list_github_links`. If none resolves, **ask**.
 
 A commit against the wrong task is worse than no report: it is wrong data
 that looks like real data, and nobody goes looking for it.
 
-Note the limitation honestly if it comes up — branch matching only works
-for tasks pushed to GitHub, because `githubIssue` is the only human-typable
-handle a task has.
+Issue-number matching only works for tasks pushed to GitHub; key matching
+works for every task that has a key.
 
 ## Don't infer status from a commit
 

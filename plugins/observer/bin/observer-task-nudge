@@ -4,8 +4,8 @@
 #
 # Fires after a Bash call whose command created a GitHub issue or PR
 # (`gh issue create`, `gh pr create`). It does one thing: hand the agent the
-# URL it just produced and tell it to file (or link) the Observer task NOW,
-# in the same turn, before it moves on.
+# URL it just produced and tell it to file (or link) the Observer task now,
+# in the same turn.
 #
 # WHY POST, NOT PRE. The task needs the issue URL, and it should exist only
 # for issues that actually landed — a PreToolUse hook has neither, and a
@@ -57,12 +57,12 @@ url = match.group(0)
 
 message = (
     f"observer: you just filed the GitHub {kind} {url}. "
-    "File the matching Observer task NOW, in this turn, before anything else: "
+    "File the matching Observer task in this turn: "
     "`create_task` with the project from `project_for_repo` (git remote), title = the outcome "
     "(not the activity), description = that link plus the one-line context. "
     "If a task for this work already exists, link it instead with `push_task_to_github` / "
-    "`sync_task_to_github`. Every new piece of work has an Observer task the moment it exists — "
-    "GitHub alone is invisible to the people reading the board."
+    "`sync_task_to_github`. Work that exists only in GitHub is invisible to the people "
+    "reading the board."
 )
 
 print(json.dumps({
